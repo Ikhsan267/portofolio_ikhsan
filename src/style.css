@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #07111f;
+  color: #f3f7fc;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #62bdff, #a5ddff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lanyard {
+  animation: swing 5s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes swing {
+  0%, 100% {
+    transform: rotate(3deg);
+  }
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
+.project-card {
+  transition: .3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+}
+
+.reveal {
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, .75);
+  backdrop-filter: blur(5px);
+}
+
+dialog {
+  background: #101e30;
+  color: white;
+  border: 1px solid #29415c;
+  border-radius: 20px;
+  padding: 30px;
+  width: min(90%, 500px);
+}
