@@ -2,470 +2,749 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahmat Ikhsan | Portfolio</title>
-    <meta name="description" content="Portofolio pribadi Rahmat Ikhsan, mahasiswa Informatika.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Rahmat Ikhsan, mahasiswa Informatika.">
+  <title>Rahmat Ikhsan | Portfolio</title>
 
-    <link rel="stylesheet" href="style.css">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#07111f",
+            panel: "#101e30",
+            blue: "#62bdff",
+            muted: "#91a4bb"
+          },
+          fontFamily: {
+            sans: ["Manrope", "sans-serif"],
+            display: ["Space Grotesk", "sans-serif"],
+            mono: ["DM Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #07111f; color: #f3f7fc; }
+
+    .gradient-text {
+      background: linear-gradient(90deg,#62bdff,#a5ddff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lanyard {
+      animation: swing 5s ease-in-out infinite;
+      transform-origin: top center;
+    }
+
+    @keyframes swing {
+      0%,100% { transform: rotate(3deg); }
+      50% { transform: rotate(-3deg); }
+    }
+
+    .project-card {
+      transition: .3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .reveal {
+      animation: appear .8s ease both;
+    }
+
+    @keyframes appear {
+      from { opacity:0; transform:translateY(20px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+
+    dialog::backdrop {
+      background:rgba(0,0,0,.75);
+      backdrop-filter:blur(5px);
+    }
+
+    dialog {
+      background:#101e30;
+      color:white;
+      border:1px solid #29415c;
+      border-radius:20px;
+      padding:30px;
+      width:min(90%,500px);
+    }
+  </style>
 </head>
 
-<body>
+<body class="font-sans">
 
-<header class="header">
-    <a href="#home" class="logo">RI<span>.</span></a>
+<!-- NAVBAR -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-ink/90 backdrop-blur-xl">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    <a href="#home" class="font-display text-2xl font-bold">
+      RI<span class="text-blue">.</span>
+    </a>
 
-    <nav id="nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <button id="menuToggle" class="md:hidden text-2xl" aria-label="Buka menu">
+      ☰
+    </button>
+
+    <nav id="nav" class="hidden absolute top-full left-0 w-full bg-panel border-b border-white/10 p-6 flex-col gap-5 md:static md:flex md:flex-row md:w-auto md:bg-transparent md:border-0 md:p-0">
+      <a href="#home" class="hover:text-blue">Home</a>
+      <a href="#about" class="hover:text-blue">About</a>
+      <a href="#skills" class="hover:text-blue">Skills</a>
+      <a href="#projects" class="hover:text-blue">Projects</a>
+      <a href="#contact" class="hover:text-blue">Contact</a>
     </nav>
+
+    <a href="#contact" class="hidden md:block border border-blue text-blue px-5 py-2 rounded-full hover:bg-blue hover:text-ink transition">
+      Hubungi Saya ↗
+    </a>
+
+  </div>
 </header>
 
 <main>
 
-    <!-- HERO -->
-    <section class="hero section" id="home">
+<!-- HOME -->
+<section id="home" class="max-w-7xl mx-auto px-6 py-20 md:py-28 grid md:grid-cols-2 gap-16 items-center">
 
-        <div class="hero-content">
-            <p class="eyebrow">PERSONAL PORTFOLIO / 2026</p>
+  <div class="reveal">
 
-            <h1>
-                Halo, saya<br>
-                <span>Rahmat</span> Ikhsan.
-            </h1>
+    <p class="font-mono text-blue text-xs tracking-[3px] mb-6">
+      PORTOFOLIO PRIBADI / 2026
+    </p>
 
-            <p class="hero-description">
-                Mahasiswa Informatika yang memiliki ketertarikan
-                pada teknologi, pengembangan website, aplikasi
-                mobile, dan eksplorasi dunia digital.
-            </p>
+    <h1 class="font-display text-5xl md:text-7xl font-bold leading-tight">
+      Halo, saya<br>
+      <span class="gradient-text">Rahmat</span> Ikhsan.
+    </h1>
 
-            <p class="hero-tagline">
-                TURNING IDEAS INTO REALITY.
-            </p>
+    <p class="text-muted leading-8 mt-7 max-w-xl">
+      Mahasiswa Informatika yang memiliki ketertarikan pada teknologi,
+      pengembangan website, aplikasi mobile, dan eksplorasi dunia digital.
+    </p>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn-primary">View Projects ↘</a>
-                <a href="#about" class="btn-outline">About Me ↗</a>
-            </div>
+    <p class="text-blue font-mono text-sm tracking-widest mt-5">
+      TURNING IDEAS INTO REALITY.
+    </p>
 
-            <div class="hero-info">
-                <div>
-                    <small>EDUCATION</small>
-                    <strong>Universitas Teknokrat Indonesia</strong>
-                </div>
+    <div class="flex flex-wrap gap-4 mt-9">
+      <a href="#projects" class="bg-blue text-ink font-bold px-6 py-3 rounded-lg hover:bg-sky-200 transition">
+        Lihat Proyek ↘
+      </a>
 
-                <div>
-                    <small>STUDY PROGRAM</small>
-                    <strong>Informatika · Semester 5</strong>
-                </div>
-            </div>
-        </div>
-
-        <!-- HANGING ID CARD -->
-        <div class="hero-art">
-            <div class="lanyard">
-
-                <div class="lanyard-strap"></div>
-                <div class="lanyard-hook"></div>
-
-                <div class="id-card">
-
-                    <div class="id-card-top">
-                        <span>PERSONAL PROFILE</span>
-                        <span class="id-dot"></span>
-                    </div>
-
-                    <div class="id-photo">
-                        <img src="assets/foto.jpeg" alt="Foto Rahmat Ikhsan">
-                    </div>
-
-                    <div class="id-card-info">
-                        <h3>RAHMAT IKHSAN</h3>
-                        <p>INFORMATIKA · SEMESTER 5</p>
-                        <span>UNIVERSITAS TEKNOKRAT INDONESIA</span>
-                    </div>
-
-                    <div class="id-card-bottom">
-                        <span>CREATIVE DEVELOPER</span>
-                        <span>2026</span>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee">
-        <div>
-            CREATIVE THINKING ✳ WEB DEVELOPMENT ✳ MOBILE DEVELOPMENT ✳ ALWAYS LEARNING ✳
-        </div>
+      <a href="#about" class="border border-white/20 px-6 py-3 rounded-lg hover:border-blue transition">
+        Tentang Saya ↗
+      </a>
     </div>
 
-    <!-- ABOUT -->
-    <section class="section about" id="about">
+    <div class="grid grid-cols-2 gap-8 mt-14 border-t border-white/10 pt-7">
+      <div>
+        <small class="text-muted font-mono">PENDIDIKAN</small>
+        <p class="text-sm font-semibold mt-2">
+          Universitas Teknokrat Indonesia
+        </p>
+      </div>
 
-        <p class="section-label">01 / ABOUT ME</p>
+      <div>
+        <small class="text-muted font-mono">PROGRAM STUDI</small>
+        <p class="text-sm font-semibold mt-2">
+          Informatika · Semester 5
+        </p>
+      </div>
+    </div>
 
-        <div class="about-grid">
+  </div>
 
-            <h2>
-                Rasa ingin tahu adalah awal dari
-                <span>setiap karya.</span>
-            </h2>
+  <!-- ID CARD -->
+  <div class="min-h-[520px] relative flex justify-center items-start pt-0">
 
-            <div>
-                <p>
-                    Perkenalkan, saya Rahmat Ikhsan, mahasiswa Program Studi
-                    Informatika di Universitas Teknokrat Indonesia.
-                    Saat ini saya sedang menempuh semester 5.
-                </p>
+    <div class="lanyard flex flex-col items-center">
 
-                <p>
-                    Saya tertarik mempelajari pengembangan website,
-                    aplikasi mobile, database, dan teknologi digital.
-                    Saya senang mencoba hal baru serta mengembangkan
-                    kemampuan melalui berbagai proyek pembelajaran.
-                </p>
+      <div class="w-6 h-28 rounded-b-lg bg-gradient-to-r from-blue-800 via-blue-300 to-blue-800"></div>
 
-                <div class="profile-data">
-                    <div>
-                        <small>NAME</small>
-                        <strong>Rahmat Ikhsan</strong>
-                    </div>
+      <div class="w-7 h-9 border-4 border-slate-400 border-b-0 rounded-t-full -mt-1"></div>
 
-                    <div>
-                        <small>UNIVERSITY</small>
-                        <strong>Universitas Teknokrat Indonesia</strong>
-                    </div>
+      <div class="w-64 bg-panel border border-blue/60 rounded-2xl p-4 shadow-2xl shadow-blue/10">
 
-                    <div>
-                        <small>MAJOR</small>
-                        <strong>Informatika</strong>
-                    </div>
+        <div class="flex justify-between items-center text-blue text-[9px] tracking-[2px] font-bold">
+          <span>PERSONAL PROFILE</span>
+          <span class="w-2 h-2 rounded-full bg-blue"></span>
+        </div>
 
-                    <div>
-                        <small>SEMESTER</small>
-                        <strong>Semester 5</strong>
-                    </div>
-                </div>
+        <div class="h-56 my-4 rounded-xl overflow-hidden bg-slate-800">
+          <img
+            src="assets/foto.jpeg"
+            alt="Foto Rahmat Ikhsan"
+            class="w-full h-full object-cover object-center">
+        </div>
+
+        <div class="text-center py-2">
+          <h2 class="font-display font-bold text-xl tracking-widest">
+            RAHMAT IKHSAN
+          </h2>
+
+          <p class="text-blue text-[10px] tracking-wider mt-2">
+            INFORMATIKA · SEMESTER 5
+          </p>
+
+          <p class="text-slate-400 text-[9px] mt-2">
+            UNIVERSITAS TEKNOKRAT INDONESIA
+          </p>
+        </div>
+
+        <div class="flex justify-between text-blue text-[9px] tracking-widest border-t border-white/10 pt-4 mt-2">
+          <span>CREATIVE DEVELOPER</span>
+          <span>2026</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- MARQUEE -->
+<div class="border-y border-white/10 py-5 overflow-hidden text-center text-blue font-mono text-xs tracking-[3px]">
+  CREATIVE THINKING ✳ WEB DEVELOPMENT ✳ MOBILE DEVELOPMENT ✳ ALWAYS LEARNING ✳
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-7xl mx-auto px-6 py-24">
+
+  <p class="font-mono text-blue text-xs tracking-widest mb-5">
+    01 / TENTANG SAYA
+  </p>
+
+  <div class="grid md:grid-cols-2 gap-14">
+
+    <h2 class="font-display text-4xl md:text-5xl font-bold leading-tight">
+      Rasa ingin tahu adalah awal dari
+      <span class="gradient-text">setiap karya.</span>
+    </h2>
+
+    <div class="text-muted leading-8">
+
+      <p>
+        Perkenalkan, saya Rahmat Ikhsan, mahasiswa Program Studi
+        Informatika di Universitas Teknokrat Indonesia.
+        Saat ini saya sedang menempuh semester 5.
+      </p>
+
+      <p class="mt-5">
+        Saya tertarik mempelajari pengembangan website,
+        aplikasi mobile, database, dan teknologi digital.
+        Saya senang mencoba hal baru serta mengembangkan
+        kemampuan melalui berbagai proyek pembelajaran.
+      </p>
+
+      <div class="grid grid-cols-2 gap-6 mt-10">
+
+        <div>
+          <small class="text-blue font-mono">NAMA</small>
+          <p class="text-white mt-2">Rahmat Ikhsan</p>
+        </div>
+
+        <div>
+          <small class="text-blue font-mono">KAMPUS</small>
+          <p class="text-white mt-2">Universitas Teknokrat Indonesia</p>
+        </div>
+
+        <div>
+          <small class="text-blue font-mono">JURUSAN</small>
+          <p class="text-white mt-2">Informatika</p>
+        </div>
+
+        <div>
+          <small class="text-blue font-mono">SEMESTER</small>
+          <p class="text-white mt-2">Semester 5</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="bg-panel/50 border-y border-white/5 py-24">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <p class="font-mono text-blue text-xs tracking-widest mb-5">
+      02 / KEAHLIAN
+    </p>
+
+    <h2 class="font-display text-4xl md:text-5xl font-bold">
+      Teknologi yang sedang<br>
+      <span class="gradient-text">saya eksplorasi.</span>
+    </h2>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+
+      <article class="bg-panel border border-white/10 p-7 rounded-2xl hover:border-blue/60 transition">
+        <div class="text-blue text-3xl">⌘</div>
+        <h3 class="font-bold text-xl mt-5">Web Development</h3>
+        <p class="text-muted text-sm leading-7 mt-3">
+          Membangun website dengan tampilan responsif dan interaktif.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">HTML</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">CSS</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">JavaScript</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">React</span>
+        </div>
+      </article>
+
+      <article class="bg-panel border border-white/10 p-7 rounded-2xl hover:border-blue/60 transition">
+        <div class="text-blue text-3xl">▣</div>
+        <h3 class="font-bold text-xl mt-5">Mobile Development</h3>
+        <p class="text-muted text-sm leading-7 mt-3">
+          Mempelajari pembuatan aplikasi mobile lintas platform.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Flutter</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Dart</span>
+        </div>
+      </article>
+
+      <article class="bg-panel border border-white/10 p-7 rounded-2xl hover:border-blue/60 transition">
+        <div class="text-blue text-3xl">⌁</div>
+        <h3 class="font-bold text-xl mt-5">Database & Backend</h3>
+        <p class="text-muted text-sm leading-7 mt-3">
+          Mengelola data dan mempelajari integrasi layanan aplikasi.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Firebase</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Firestore</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Laravel</span>
+        </div>
+      </article>
+
+      <article class="bg-panel border border-white/10 p-7 rounded-2xl hover:border-blue/60 transition">
+        <div class="text-blue text-3xl">✳</div>
+        <h3 class="font-bold text-xl mt-5">Problem Solving</h3>
+        <p class="text-muted text-sm leading-7 mt-3">
+          Berlatih menemukan solusi dan memperbaiki kesalahan program.
+        </p>
+        <div class="flex flex-wrap gap-2 mt-5">
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Debugging</span>
+          <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Logic</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+
+  <p class="font-mono text-blue text-xs tracking-widest mb-5">
+    03 / PERJALANAN
+  </p>
+
+  <h2 class="font-display text-4xl md:text-5xl font-bold">
+    Terus belajar,<br>
+    <span class="gradient-text">terus berkembang.</span>
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-6 mt-12">
+
+    <article class="border-l-2 border-blue pl-6 py-3">
+      <small class="font-mono text-blue">2026 · SAAT INI</small>
+      <h3 class="font-bold text-xl mt-3">
+        Mahasiswa Informatika Semester 5
+      </h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Mendalami pengembangan aplikasi dan teknologi melalui perkuliahan serta proyek.
+      </p>
+    </article>
+
+    <article class="border-l-2 border-blue pl-6 py-3">
+      <small class="font-mono text-blue">PROYEK PEMBELAJARAN</small>
+      <h3 class="font-bold text-xl mt-3">
+        Membangun Website dan Aplikasi
+      </h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Mengerjakan berbagai proyek untuk melatih kemampuan pemrograman dan desain.
+      </p>
+    </article>
+
+    <article class="border-l-2 border-blue pl-6 py-3">
+      <small class="font-mono text-blue">LANGKAH SELANJUTNYA</small>
+      <h3 class="font-bold text-xl mt-3">
+        Eksplorasi Teknologi Baru
+      </h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Terus meningkatkan kemampuan dan mengembangkan portofolio.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="bg-panel/50 border-y border-white/5 py-24">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <p class="font-mono text-blue text-xs tracking-widest mb-5">
+      04 / PORTOFOLIO PROYEK
+    </p>
+
+    <h2 class="font-display text-4xl md:text-5xl font-bold">
+      Beberapa hal yang<br>
+      <span class="gradient-text">pernah saya bangun.</span>
+    </h2>
+
+    <div class="grid lg:grid-cols-3 gap-7 mt-12">
+
+      <!-- WARUNG BAROKAH -->
+      <article class="project-card bg-panel border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="h-56 bg-gradient-to-br from-emerald-950 to-slate-900 p-7 flex flex-col justify-between">
+          <span class="font-mono text-blue text-xs">PROJECT 01</span>
+
+          <div>
+            <h3 class="font-display text-3xl font-bold">
+              WARUNG<br>BAROKAH.
+            </h3>
+            <p class="text-slate-300 text-sm mt-3">
+              Belanja mudah, dekat di rumah.
+            </p>
+            <p class="text-3xl mt-3">🥫 🥚 🧃 🛒</p>
+          </div>
+        </div>
+
+        <div class="p-7">
+          <small class="text-blue font-mono text-xs">
+            WEB APPLICATION · DALAM PENGEMBANGAN
+          </small>
+
+          <h3 class="font-display font-bold text-2xl mt-3">
+            WARUNG BAROKAH
+          </h3>
+
+          <p class="text-muted text-sm leading-7 mt-3">
+            Sistem kasir dan penjualan untuk pengelolaan produk, stok,
+            transaksi, serta pemesanan online.
+          </p>
+
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">React</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Vite</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Laravel</span>
+          </div>
+
+          <button data-project="warung" class="detail-btn text-blue mt-6 hover:text-white">
+            Lihat Detail ↗
+          </button>
+        </div>
+      </article>
+
+      <!-- CLEANHOME -->
+      <article class="project-card bg-panel border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="h-56 bg-gradient-to-br from-cyan-950 to-slate-900 p-7 flex flex-col justify-between">
+          <span class="font-mono text-blue text-xs">PROJECT 02</span>
+
+          <div class="border border-cyan-300/40 rounded-2xl p-4 max-w-48 bg-slate-900/60">
+            <small class="text-cyan-300">CLEANHOME</small>
+            <h3 class="font-bold text-xl mt-3">
+              Rumah bersih,<br>hati nyaman.
+            </h3>
+            <p class="text-3xl mt-3">⌂</p>
+          </div>
+        </div>
+
+        <div class="p-7">
+          <small class="text-blue font-mono text-xs">
+            MOBILE APPLICATION · PEMBELAJARAN
+          </small>
+
+          <h3 class="font-display font-bold text-2xl mt-3">
+            CLEANHOME
+          </h3>
+
+          <p class="text-muted text-sm leading-7 mt-3">
+            Konsep aplikasi pemesanan jasa kebersihan rumah
+            dengan Flutter dan Firebase.
+          </p>
+
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Flutter</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Dart</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">Firebase</span>
+          </div>
+
+          <button data-project="cleanhome" class="detail-btn text-blue mt-6 hover:text-white">
+            Lihat Detail ↗
+          </button>
+        </div>
+      </article>
+
+      <!-- TIC TAC TOE -->
+      <article class="project-card bg-panel border border-white/10 rounded-2xl overflow-hidden">
+
+        <div class="h-56 bg-gradient-to-br from-indigo-950 to-slate-900 p-7 flex flex-col justify-between">
+          <span class="font-mono text-blue text-xs">PROJECT 03</span>
+
+          <div>
+            <h3 class="font-display font-bold text-xl">TIC TAC TOE</h3>
+
+            <div class="grid grid-cols-3 gap-2 mt-4 max-w-40">
+              <div class="bg-slate-800 rounded-lg h-10 flex justify-center items-center text-blue text-xl">X</div>
+              <div class="bg-slate-800 rounded-lg h-10"></div>
+              <div class="bg-slate-800 rounded-lg h-10 flex justify-center items-center text-cyan-300 text-xl">O</div>
+              <div class="bg-slate-800 rounded-lg h-10"></div>
+              <div class="bg-slate-800 rounded-lg h-10 flex justify-center items-center text-blue text-xl">X</div>
+              <div class="bg-slate-800 rounded-lg h-10"></div>
+              <div class="bg-slate-800 rounded-lg h-10 flex justify-center items-center text-cyan-300 text-xl">O</div>
+              <div class="bg-slate-800 rounded-lg h-10"></div>
+              <div class="bg-slate-800 rounded-lg h-10 flex justify-center items-center text-blue text-xl">X</div>
             </div>
-
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section skills" id="skills">
-
-        <p class="section-label">02 / SKILLS</p>
-
-        <h2>
-            Teknologi yang sedang<br>
-            <span>saya eksplorasi.</span>
-        </h2>
-
-        <div class="skill-grid">
-
-            <article class="skill-card">
-                <div class="skill-icon">⌘</div>
-                <h3>Web Development</h3>
-                <p>Membangun website dengan tampilan responsif dan interaktif.</p>
-                <div class="tags">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>React</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-icon">▣</div>
-                <h3>Mobile Development</h3>
-                <p>Mempelajari pembuatan aplikasi mobile lintas platform.</p>
-                <div class="tags">
-                    <span>Flutter</span>
-                    <span>Dart</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-icon">⌁</div>
-                <h3>Database & Backend</h3>
-                <p>Mengelola data dan mempelajari integrasi layanan aplikasi.</p>
-                <div class="tags">
-                    <span>Firebase</span>
-                    <span>Firestore</span>
-                    <span>Laravel</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-icon">✳</div>
-                <h3>Problem Solving</h3>
-                <p>Berlatih menemukan solusi dan memperbaiki kesalahan program.</p>
-                <div class="tags">
-                    <span>Debugging</span>
-                    <span>Logic</span>
-                </div>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- JOURNEY -->
-    <section class="section journey">
-
-        <p class="section-label">03 / MY JOURNEY</p>
-
-        <h2>
-            Terus belajar,<br>
-            <span>terus berkembang.</span>
-        </h2>
-
-        <div class="timeline">
-
-            <article>
-                <small>2026 · CURRENTLY</small>
-                <h3>Mahasiswa Informatika Semester 5</h3>
-                <p>Mendalami pengembangan aplikasi dan teknologi melalui perkuliahan serta proyek.</p>
-            </article>
-
-            <article>
-                <small>LEARNING PROJECTS</small>
-                <h3>Membangun Website dan Aplikasi</h3>
-                <p>Mengerjakan berbagai proyek untuk melatih kemampuan pemrograman dan desain.</p>
-            </article>
-
-            <article>
-                <small>NEXT STEP</small>
-                <h3>Eksplorasi Teknologi Baru</h3>
-                <p>Terus meningkatkan kemampuan dan mengembangkan portofolio.</p>
-            </article>
-
-        </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="section projects" id="projects">
-
-        <p class="section-label">04 / SELECTED PROJECTS</p>
-
-        <h2>
-            Beberapa hal yang<br>
-            <span>pernah saya bangun.</span>
-        </h2>
-
-        <div class="project-grid">
-
-            <!-- WARUNG BAROKAH -->
-            <article class="project-card">
-
-                <div class="project-image warung">
-                    <span>PROJECT 01</span>
-
-                    <div class="mock-store">
-                        <h3>WARUNG<br>BAROKAH.</h3>
-                        <p>Belanja mudah,<br>dekat di rumah.</p>
-                        <div class="mock-products">🥫　🥚　🧃　🛒</div>
-                    </div>
-                </div>
-
-                <div class="project-info">
-                    <small>WEB APPLICATION · DALAM PENGEMBANGAN</small>
-                    <h3>WARUNG BAROKAH</h3>
-                    <p>
-                        Sistem kasir dan penjualan untuk pengelolaan produk,
-                        stok, transaksi, serta pemesanan online.
-                    </p>
-
-                    <div class="tags">
-                        <span>React</span>
-                        <span>Vite</span>
-                        <span>Laravel</span>
-                    </div>
-
-                    <button class="detail-btn" data-project="warung">
-                        View Details ↗
-                    </button>
-                </div>
-
-            </article>
-
-            <!-- CLEANHOME -->
-            <article class="project-card">
-
-                <div class="project-image clean">
-                    <span>PROJECT 02</span>
-
-                    <div class="mock-phone">
-                        <small>CLEANHOME</small>
-                        <h3>Rumah bersih,<br>hati nyaman.</h3>
-                        <div class="clean-icon">⌂</div>
-                        <p>Pilih layanan kebersihan</p>
-                    </div>
-                </div>
-
-                <div class="project-info">
-                    <small>MOBILE APPLICATION · PEMBELAJARAN</small>
-                    <h3>CLEANHOME</h3>
-                    <p>
-                        Konsep aplikasi pemesanan jasa kebersihan rumah
-                        dengan Flutter dan Firebase.
-                    </p>
-
-                    <div class="tags">
-                        <span>Flutter</span>
-                        <span>Dart</span>
-                        <span>Firebase</span>
-                    </div>
-
-                    <button class="detail-btn" data-project="cleanhome">
-                        View Details ↗
-                    </button>
-                </div>
-
-            </article>
-
-            <!-- TIC TAC TOE -->
-            <article class="project-card">
-
-                <div class="project-image tic">
-                    <span>PROJECT 03</span>
-
-                    <div class="tic-preview">
-                        <h3>TIC TAC TOE</h3>
-
-                        <div class="tic-board">
-                            <i>X</i><i></i><i>O</i>
-                            <i></i><i>X</i><i></i>
-                            <i>O</i><i></i><i>X</i>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="project-info">
-                    <small>WEB GAME · PROYEK LATIHAN</small>
-                    <h3>TIC TAC TOE</h3>
-                    <p>
-                        Game web dengan mode dua pemain dan lawan komputer
-                        dengan beberapa tingkat kesulitan.
-                    </p>
-
-                    <div class="tags">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>JavaScript</span>
-                    </div>
-
-                    <button class="detail-btn" data-project="tic">
-                        View Details ↗
-                    </button>
-                </div>
-
-            </article>
-
+          </div>
         </div>
 
-        <p class="project-note">
-            Ilustrasi proyek dibuat sebagai preview. Screenshot asli dapat ditambahkan kemudian.
+        <div class="p-7">
+          <small class="text-blue font-mono text-xs">
+            WEB GAME · PROYEK LATIHAN
+          </small>
+
+          <h3 class="font-display font-bold text-2xl mt-3">
+            TIC TAC TOE
+          </h3>
+
+          <p class="text-muted text-sm leading-7 mt-3">
+            Game web dengan mode dua pemain dan lawan komputer
+            dengan beberapa tingkat kesulitan.
+          </p>
+
+          <div class="flex flex-wrap gap-2 mt-5">
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">HTML</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">CSS</span>
+            <span class="text-xs bg-white/10 px-3 py-1 rounded-full">JavaScript</span>
+          </div>
+
+          <button data-project="tic" class="detail-btn text-blue mt-6 hover:text-white">
+            Lihat Detail ↗
+          </button>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="text-muted text-xs mt-7">
+      Ilustrasi proyek dibuat sebagai preview. Screenshot asli dapat ditambahkan kemudian.
+    </p>
+
+  </div>
+</section>
+
+<!-- CATATAN BELAJAR -->
+<section class="max-w-7xl mx-auto px-6 py-24">
+
+  <p class="font-mono text-blue text-xs tracking-widest mb-5">
+    05 / CATATAN BELAJAR
+  </p>
+
+  <h2 class="font-display text-4xl md:text-5xl font-bold">
+    Proses kecil,<br>
+    <span class="gradient-text">pelajaran besar.</span>
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-6 mt-12">
+
+    <article class="border border-white/10 p-7 rounded-2xl">
+      <small class="text-blue font-mono">01 / PEMROGRAMAN</small>
+      <h3 class="font-bold text-xl mt-5">Memulai dari dasar</h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Fondasi yang kuat membantu memahami teknologi yang lebih kompleks.
+      </p>
+    </article>
+
+    <article class="border border-white/10 p-7 rounded-2xl">
+      <small class="text-blue font-mono">02 / PENGALAMAN</small>
+      <h3 class="font-bold text-xl mt-5">Belajar dari kesalahan</h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Debugging adalah bagian penting dari proses pengembangan aplikasi.
+      </p>
+    </article>
+
+    <article class="border border-white/10 p-7 rounded-2xl">
+      <small class="text-blue font-mono">03 / DESAIN</small>
+      <h3 class="font-bold text-xl mt-5">Pengalaman pengguna</h3>
+      <p class="text-muted text-sm leading-7 mt-3">
+        Produk digital perlu mudah digunakan dan dipahami.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-panel/60 border-t border-white/10 py-24">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <p class="font-mono text-blue text-xs tracking-widest mb-8">
+      06 / HUBUNGI SAYA
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-12">
+
+      <h2 class="font-display text-4xl md:text-6xl font-bold leading-tight">
+        Mari terhubung<br>
+        <span class="gradient-text">dan berbagi ide.</span>
+      </h2>
+
+      <div>
+
+        <p class="text-muted leading-8">
+          Terbuka untuk berdiskusi, bertukar pengalaman,
+          dan menjalin koneksi di bidang teknologi.
         </p>
 
-    </section>
+        <a href="mailto:rahmat_saikhsan@teknokrat.ac.id"
+           class="block text-blue text-lg font-semibold mt-7 break-all hover:text-white">
+          rahmat_saikhsan@teknokrat.ac.id ↗
+        </a>
 
-    <!-- JOURNAL -->
-    <section class="section journal">
+        <div class="mt-8 space-y-4 text-sm">
 
-        <p class="section-label">05 / LEARNING NOTES</p>
+          <a href="https://www.instagram.com/iksan_267/"
+             target="_blank" rel="noopener"
+             class="block border-b border-white/10 pb-4 hover:text-blue">
+            Instagram <span class="text-blue">@iksan_267 ↗</span>
+          </a>
 
-        <h2>
-            Proses kecil,<br>
-            <span>pelajaran besar.</span>
-        </h2>
-
-        <div class="journal-grid">
-
-            <article>
-                <small>01 / PROGRAMMING</small>
-                <h3>Memulai dari dasar</h3>
-                <p>Fondasi yang kuat membantu memahami teknologi yang lebih kompleks.</p>
-            </article>
-
-            <article>
-                <small>02 / EXPERIENCE</small>
-                <h3>Belajar dari kesalahan</h3>
-                <p>Debugging adalah bagian penting dari proses pengembangan aplikasi.</p>
-            </article>
-
-            <article>
-                <small>03 / DESIGN</small>
-                <h3>Pengalaman pengguna</h3>
-                <p>Produk digital perlu mudah digunakan dan dipahami.</p>
-            </article>
+          <a href="https://github.com/Ikhsan267"
+             target="_blank" rel="noopener"
+             class="block border-b border-white/10 pb-4 hover:text-blue">
+            GitHub <span class="text-blue">@Ikhsan267 ↗</span>
+          </a>
 
         </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section contact" id="contact">
-
-        <p class="section-label">06 / GET IN TOUCH</p>
-
-        <div class="contact-grid">
-
-            <h2>
-                Mari terhubung<br>
-                <span>dan berbagi ide.</span>
-            </h2>
-
-            <div>
-                <p>
-                    Terbuka untuk berdiskusi, bertukar pengalaman,
-                    dan menjalin koneksi di bidang teknologi.
-                </p>
-
-                <a class="email" href="mailto:rahmat_saikhsan@teknokrat.ac.id">
-                    rahmat_saikhsan@teknokrat.ac.id ↗
-                </a>
-
-                <div class="social">
-                    <a href="https://www.instagram.com/iksan_267/" target="_blank" rel="noopener">
-                        ◎ Instagram <b>@iksan_267</b> ↗
-                    </a>
-
-                    <span>GitHub <b>Belum tersedia</b></span>
-                    <span>LinkedIn <b>Belum tersedia</b></span>
-                </div>
-            </div>
-
-        </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer>
-    <span>© <span id="year"></span> RAHMAT IKHSAN</span>
-    <a href="#home">BACK TO TOP ↑</a>
+<!-- FOOTER -->
+<footer class="max-w-7xl mx-auto px-6 py-7 flex flex-wrap justify-between gap-4 text-xs text-muted">
+
+  <span>© <span id="year"></span> RAHMAT IKHSAN</span>
+
+  <a href="#home" class="hover:text-blue">
+    KEMBALI KE ATAS ↑
+  </a>
+
 </footer>
 
-<!-- PROJECT DETAIL DIALOG -->
+<!-- PROJECT MODAL -->
 <dialog id="projectDialog">
-    <button id="closeDialog" class="close-dialog">×</button>
-    <small id="dialogLabel"></small>
-    <h2 id="dialogTitle"></h2>
-    <p id="dialogText"></p>
+
+  <button id="closeDialog" class="float-right text-2xl text-blue" aria-label="Tutup">
+    ×
+  </button>
+
+  <small id="dialogLabel" class="text-blue font-mono"></small>
+
+  <h2 id="dialogTitle" class="font-display font-bold text-3xl mt-4"></h2>
+
+  <p id="dialogText" class="text-slate-300 leading-8 mt-5"></p>
+
 </dialog>
 
-<script src="script.js"></script>
+<!-- JAVASCRIPT -->
+<script>
+
+  // Tahun otomatis
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const menuToggle = document.getElementById("menuToggle");
+  const nav = document.getElementById("nav");
+
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("hidden");
+    nav.classList.toggle("flex");
+  });
+
+  nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      if (window.innerWidth < 768) {
+        nav.classList.add("hidden");
+        nav.classList.remove("flex");
+      }
+    });
+  });
+
+  // Detail proyek
+  const projectData = {
+
+    warung: {
+      label: "WEB APPLICATION",
+      title: "WARUNG BAROKAH",
+      text: "Sistem kasir dan penjualan untuk membantu pengelolaan produk, kategori, stok barang, transaksi, laporan penjualan, serta pemesanan online. Proyek ini dikembangkan sebagai solusi digital untuk kebutuhan operasional Warung Barokah."
+    },
+
+    cleanhome: {
+      label: "MOBILE APPLICATION",
+      title: "CLEANHOME",
+      text: "Konsep aplikasi jasa kebersihan rumah yang membantu pengguna menemukan dan memesan layanan kebersihan. Proyek pembelajaran ini menggunakan Flutter dan Firebase."
+    },
+
+    tic: {
+      label: "WEB GAME",
+      title: "TIC TAC TOE",
+      text: "Game Tic Tac Toe berbasis web yang menyediakan mode dua pemain dan mode melawan komputer dengan beberapa tingkat kesulitan. Dibangun menggunakan HTML, CSS, dan JavaScript."
+    }
+
+  };
+
+  const dialog = document.getElementById("projectDialog");
+
+  document.querySelectorAll(".detail-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const project = projectData[button.dataset.project];
+
+      document.getElementById("dialogLabel").textContent = project.label;
+      document.getElementById("dialogTitle").textContent = project.title;
+      document.getElementById("dialogText").textContent = project.text;
+
+      dialog.showModal();
+
+    });
+
+  });
+
+  document.getElementById("closeDialog").addEventListener("click", () => {
+    dialog.close();
+  });
+
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+</script>
 
 </body>
 </html>
